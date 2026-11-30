@@ -22,5 +22,21 @@
     "summary": "看沒效的藥如何靠分組方式變成有效，以及怎麼對齊時間零點",
     "minutes": 10,
     "level": "實務"
+  },
+  {
+    "slug": "selection-bias",
+    "code": "CP-04",
+    "title": "選擇偏誤：只分析「留下來的人」會怎樣？",
+    "summary": "只分析留下來的人，會讓沒效的藥看起來有效",
+    "minutes": 12,
+    "level": "進階"
+  },
+  {
+    "slug": "target-trial",
+    "code": "CP-05",
+    "title": "目標試驗模擬：先設計試驗，再用資料模仿它",
+    "summary": "先寫目標試驗計畫書，再逐項用觀察資料模仿",
+    "minutes": 12,
+    "level": "實務"
   }
 ]

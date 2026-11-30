@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>目標試驗模擬：先設計試驗，再用資料模仿它｜因果口袋講義</title>
+<link rel="stylesheet" href="../../shared/style.css">
+</head>
+<body data-code="CP-05" data-title="目標試驗模擬：先設計試驗，再用資料模仿它">
+<main class="deck">
+
+  <section class="slide" data-type="cover">
+    <p class="kicker">CP-05 · 實務</p>
+    <h1>目標試驗模擬：<br>先設計試驗，再用資料模仿它</h1>
+    <p class="hook">如果經費無限，你會怎麼設計一個隨機試驗來回答這個問題？——先回答這題，觀察性研究才不會走歪。</p>
+  </section>
+
+  <section class="slide" data-type="concept">
+    <p class="kicker">觀念</p>
+    <h2>先寫試驗計畫書，再打開資料</h2>
+    <p><b>目標試驗模擬</b>（target trial emulation）分兩步：</p>
+    <ol>
+      <li>寫下理想隨機試驗的計畫書（protocol），即「目標試驗」。</li>
+      <li>逐項說明如何用資料模仿。</li>
+    </ol>
+    <ul>
+      <li>好處：設計決定得說清楚，很多偏誤分析前就看得出來。</li>
+      <li>模仿不了的項目就是研究的限制，要寫出來。</li>
+    </ul>
+    <div class="callout note"><b>補充</b>它不會讓觀察資料變成隨機試驗；它讓你清楚知道自己在模仿什麼、哪裡模仿不了。</div>
+  </section>
+
+  <section class="slide" data-type="figure">
+    <p class="kicker">圖表</p>
+    <h2>計畫書的七個要素</h2>
+    <table class="table">
+      <thead><tr><th>要素</th><th>目標試驗要寫什麼</th><th>用觀察資料模仿時要注意</th></tr></thead>
+      <tbody>
+        <tr><td><b>收案條件</b></td><td>誰可以參加</td><td>只能用時間零點以前的資訊判斷</td></tr>
+        <tr><td><b>治療策略</b></td><td>比較哪些策略</td><td>策略要寫到可以照著執行</td></tr>
+        <tr><td><b>分派方式</b></td><td>隨機分派</td><td>沒有隨機，要靠調整干擾因子</td></tr>
+        <tr><td><b>追蹤期間</b></td><td>何時開始、何時結束</td><td>開始＝時間零點</td></tr>
+        <tr><td><b>結果</b></td><td>要量什麼、何時量</td><td>資料裡要量得到</td></tr>
+        <tr><td><b>因果對比</b></td><td>意向治療或依計畫執行</td><td>依計畫執行通常要加權</td></tr>
+        <tr><td><b>分析計畫</b></td><td>怎麼估計</td><td>照前六項來寫</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px">這七項來自 Hernán 與 Robins（2016）。</p>
+  </section>
+
+  <section class="slide" data-type="concept">
+    <p class="kicker">觀念</p>
+    <h2>時間零點：三件事要在同一刻發生</h2>
+    <p>在真正的試驗裡，下面三件事自動在同一天發生：</p>
+    <ul>
+      <li><b>符合收案條件</b></li>
+      <li><b>被分派到某個策略</b></li>
+      <li><b>開始追蹤</b></li>
+    </ul>
+    <p>觀察性研究最常見的錯誤，就是讓這三件事落在不同時間。CP-03 的不朽時間偏誤，就是「開始追蹤」早於「分派」。</p>
+    <div class="callout warn"><b>常見錯誤</b>「追蹤期間曾經用藥」不是一個可以在時間零點分派的策略，因為要看到未來才知道你屬於哪一組。</div>
+  </section>
+
+  <section class="slide" data-type="lab">
+    <p class="kicker">互動</p>
+    <h2>移動三個時間點，看會出什麼問題</h2>
+    <p class="guess">在一條 0–12 個月的時間軸上，三個時間點都先放在第 0 個月。把其中一個往後拉，會出現什麼偏誤？</p>
+    <div class="two-col grow">
+      <div class="lab-panel">
+        <label for="t-enrol">收案時間：<span id="o-enrol" class="mono">0</span> 個月</label>
+        <input type="range" id="t-enrol" min="0" max="12" step="1" value="0">
+        <label for="t-assign" style="margin-top:10px">分派時間：<span id="o-assign" class="mono a">0</span> 個月</label>
+        <input type="range" id="t-assign" min="0" max="12" step="1" value="0">
+        <label for="t-follow" style="margin-top:10px">追蹤起點：<span id="o-follow" class="mono y">0</span> 個月</label>
+        <input type="range" id="t-follow" min="0" max="12" step="1" value="0">
+      </div>
+      <svg viewBox="0 0 480 210" role="img" aria-label="收案、分派、追蹤起點三個時間點的時間軸">
+        <text x="0" y="55" font-size="16" class="fi">收案</text>
+        <text x="0" y="105" font-size="16" class="fa">分派</text>
+        <text x="0" y="155" font-size="16" class="fy">追蹤起點</text>
+        <line x1="100" y1="50" x2="448" y2="50" class="sr" stroke-width="2"/>
+        <line x1="100" y1="100" x2="448" y2="100" class="sr" stroke-width="2"/>
+        <line x1="100" y1="150" x2="448" y2="150" class="sr" stroke-width="2"/>
+        <line id="g-enrol" y1="50" y2="184" class="sm dashed" stroke-width="1.5"/>
+        <line id="g-assign" y1="100" y2="184" class="sa dashed" stroke-width="1.5"/>
+        <line id="g-follow" y1="150" y2="184" class="sy dashed" stroke-width="1.5"/>
+        <circle id="m-enrol" cy="50" r="11" class="fi"/>
+        <circle id="m-assign" cy="100" r="11" class="fa"/>
+        <circle id="m-follow" cy="150" r="11" class="fy"/>
+        <line x1="100" y1="184" x2="448" y2="184" class="sm" stroke-width="1.5"/>
+        <g font-size="14" text-anchor="middle" class="fm">
+          <text x="100" y="205" class="fm">0</text><text x="274" y="205" class="fm">6</text><text x="448" y="205" class="fm">12 個月</text>
+        </g>
+      </svg>
+    </div>
+    <ul id="tt-msg" style="font-size:19px;margin:16px 0 12px"></ul>
+    <div class="callout note"><b>補充</b>這是簡化的示意模型，只看三個時間點的先後，不計算效果大小。</div>
+  </section>
+
+  <section class="slide" data-type="cards">
+    <p class="kicker">要點</p>
+    <h2>觀察資料最難模仿的三件事</h2>
+    <div class="card-row">
+      <div class="card"><span class="tag">01</span><h3>分派方式</h3><p>沒有隨機分派，只能靠量到的干擾因子去調整；沒量到的干擾救不回來。</p></div>
+      <div class="card"><span class="tag">02</span><h3>寬限期</h3><p>「出院 30 天內開始用藥」在時間零點分不出組別，要用複製、設限、加權處理。</p></div>
+      <div class="card"><span class="tag">03</span><h3>因果對比</h3><p>「依計畫持續用藥」的效果要處理中途停藥，通常要用加權。</p></div>
+    </div>
+  </section>
+
+  <section class="slide" data-type="quiz">
+    <p class="kicker">小測驗</p>
+    <div class="quiz" data-answer="b">
+      <p class="q">一個研究比較「出院後一年內曾用 statin」和「一年內都沒用」的病人，從出院那天開始追蹤死亡。這個設計哪裡最明顯沒對齊？</p>
+      <button data-opt="a" data-why="死亡定義清楚，在資料中量得到。">結果：死亡不是好的結果指標。</button>
+      <button data-opt="b" data-why="分組要看到未來才知道，追蹤卻從出院那天就開始，時間零點沒對齊。">時間零點：要等到之後開始用藥才知道分組，但追蹤從出院那天就開始了。</button>
+      <button data-opt="c" data-why="收案條件本身沒問題，問題在分組的時間點。">收案條件：出院病人不該納入。</button>
+      <p class="quiz-why" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="slide" data-type="summary">
+    <p class="kicker">帶走三句話</p>
+    <h2>目標試驗模擬：先設計試驗，再用資料模仿它</h2>
+    <ol class="takeaways">
+      <li>先寫出想模仿的隨機試驗，再決定觀察性研究怎麼做。</li>
+      <li>收案、分派、開始追蹤，三件事要在同一個時間零點發生。</li>
+      <li>模仿不了的項目（例如沒量到的干擾因子）就是研究的限制，要寫出來。</li>
+    </ol>
+    <p class="next"><a href="../../">回到講義目錄</a>　延伸閱讀：Hernán &amp; Robins (2016) <i>Am J Epidemiol</i> 183:758–764。</p>
+  </section>
+
+</main>
+<script src="../../shared/deck.js"></script>
+<script>
+/* CP-05 lab: ordering rules from notes/target-trial.md S05. No effect sizes are computed. */
+(function () {
+  var ids = ["enrol", "assign", "follow"];
+  var sl = {}, out = {}, mk = {}, gd = {};
+  ids.forEach(function (k) {
+    sl[k] = document.getElementById("t-" + k);
+    out[k] = document.getElementById("o-" + k);
+    mk[k] = document.getElementById("m-" + k);
+    gd[k] = document.getElementById("g-" + k);
+  });
+  var msg = document.getElementById("tt-msg");
+  // e = 收案, a = 分派, f = 追蹤起點 (months). Returns every message that applies.
+  function rules(e, a, f) {
+    var r = [];
+    if (e === a && a === f) r.push({ ok: true, head: "對齊", text: "收案、分派、追蹤同時開始，和試驗一樣。" });
+    if (a > f) r.push({ ok: false, head: "不朽時間", text: "分派前的那段時間被算進追蹤。要被分到用藥組，得先活過這段時間（CP-03）。" });
+    if (e > f) r.push({ ok: false, head: "用未來選人", text: "要活到之後才符合收案條件，早期出事的人被排除了（選擇偏誤，CP-04）。" });
+    if (f > a || f > e) r.push({ ok: false, head: "漏掉早期事件", text: "收案或分派之後、開始追蹤之前發生的事件沒算到，留下來的人比較健康（選擇偏誤，CP-04）。" });
+    return r;
+  }
+  function render() {
+    var v = {};
+    ids.forEach(function (k) {
+      v[k] = +sl[k].value;
+      out[k].textContent = v[k];
+      var x = 100 + 348 * v[k] / 12;
+      mk[k].setAttribute("cx", x);
+      gd[k].setAttribute("x1", x);
+      gd[k].setAttribute("x2", x);
+    });
+    msg.innerHTML = rules(v.enrol, v.assign, v.follow).map(function (m) {
+      return "<li class='" + (m.ok ? "y" : "a") + "'><b>" + m.head + "：</b><span style='font-weight:400;color:var(--ink)'>" + m.text + "</span></li>";
+    }).join("");
+  }
+  ids.forEach(function (k) { sl[k].addEventListener("input", render); });
+  render();
+})();
+</script>
+</body>
+</html>
